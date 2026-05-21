@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "firsttris.vscode-jest-runner",
+    "humao.rest-client",
+    "redhat.vscode-yaml",
+    "bierner.markdown-mermaid"
+  ]
+}

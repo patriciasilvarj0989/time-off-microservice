@@ -1,0 +1,23 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "editor.formatOnSave": true,
+  "eslint.validate": ["typescript"],
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/*.lnk": true,
+    "**/*.ink": true,
+    "**/desktop.ini": true,
+    "**/Thumbs.db": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/*.lnk": true,
+    "**/*.ink": true
+  },
+  "jest.rootPath": ".",
+  "jest.jestCommandLine": "npm test --"
+}

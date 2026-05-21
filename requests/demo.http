@@ -1,0 +1,73 @@
+@baseUrl = http://localhost:3000
+@employeeId = emp-001
+@locationId = loc-001
+@balanceType = ANNUAL
+
+### Landing page
+GET {{baseUrl}}/
+
+### Health
+GET {{baseUrl}}/health
+
+### Swagger JSON generated from the app
+GET {{baseUrl}}/docs-json
+
+### Mock HCM health
+GET {{baseUrl}}/mock-hcm/health
+
+### Mock HCM source-of-truth balances
+GET {{baseUrl}}/mock-hcm/balances?employeeId={{employeeId}}
+
+### Import balances from mock HCM
+POST {{baseUrl}}/api/v1/hcm-sync/batch
+Content-Type: application/json
+
+{
+  "employeeId": "{{employeeId}}"
+}
+
+### Read local balance after sync
+GET {{baseUrl}}/api/v1/balances/{{employeeId}}/{{locationId}}/{{balanceType}}
+
+### Submit time-off request idempotently
+POST {{baseUrl}}/api/v1/time-off/requests
+Content-Type: application/json
+idempotency-key: demo-request-001
+
+{
+  "employeeId": "{{employeeId}}",
+  "locationId": "{{locationId}}",
+  "timeOffType": "{{balanceType}}",
+  "startDate": "2026-07-01",
+  "endDate": "2026-07-02",
+  "requestedBy": "{{employeeId}}"
+}
+
+### Simulate independent HCM balance change
+POST {{baseUrl}}/mock-hcm/admin/adjust
+Content-Type: application/json
+
+{
+  "employeeId": "{{employeeId}}",
+  "locationId": "{{locationId}}",
+  "balanceType": "{{balanceType}}",
+  "newTotalBalance": 30,
+  "reason": "ANNIVERSARY_BONUS"
+}
+
+### Run reconciliation and detect drift
+POST {{baseUrl}}/api/v1/reconciliation/run
+Content-Type: application/json
+
+{
+  "employeeId": "{{employeeId}}",
+  "locationId": "{{locationId}}",
+  "balanceType": "{{balanceType}}",
+  "trigger": "MANUAL"
+}
+
+### Admin data quality and lineage
+GET {{baseUrl}}/api/v1/admin/data-quality
+
+### Admin audit events
+GET {{baseUrl}}/api/v1/admin/audit-events?limit=20
